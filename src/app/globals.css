@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Toss UI Colors */
+  --color-background: #F2F4F6;
+  --color-foreground: #191F28;
+  --color-primary: #0064FF;
+  --color-primary-active: #0052cc;
+  --color-grey-100: #F2F4F6;
+  --color-grey-200: #E5E8EB;
+  --color-grey-300: #D1D6DB;
+  --color-grey-400: #B0B8C1;
+  --color-grey-500: #8B95A1;
+  --color-grey-600: #6B7684;
+  --color-grey-700: #4E5968;
+  --color-grey-800: #333D4B;
+  --color-grey-900: #191F28;
+
+  /* Border Radius */
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilities for Toss-style interactions */
+@layer utilities {
+  .toss-card {
+    background-color: white;
+    border-radius: var(--radius-3xl);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  }
+  
+  .toss-button {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius-3xl);
+    padding: 16px 24px;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+  }
+  
+  .toss-button:active {
+    transform: scale(0.96);
+    background-color: var(--color-primary-active);
+  }
 }
